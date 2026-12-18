@@ -8,6 +8,8 @@
 
 ZHIRAI Apartment Energy Manager is a centralized web platform for apartment, dormitory, rental, and multi-room electricity management. It connects Xiaomi / Mi Home power control devices and turns scattered device status, real-time power, daily consumption, historical energy, alerts, manual cut-off, and automatic restore flows into a single operational dashboard.
 
+**Latest release:** [v1.1.0](https://github.com/zhirai-tech/apartment-energy-management-system/releases/tag/v1.1.0) · **License:** MIT
+
 In practical terms, the project is built to solve these problems:
 
 - Too many rooms and devices to manage from separate apps
@@ -464,20 +466,7 @@ Recommended production deployment model:
 
 ## License
 
-This project is licensed under [`PolyForm Noncommercial 1.0.0`](./LICENSE).
-
-Allowed:
-
-- Personal study
-- Research
-- Testing
-- Non-commercial modification
-
-Not allowed:
-
-- Commercial use
-- Paid redistribution
-- Direct use in commercial products or services
+This project is licensed under the **MIT License**. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE). Redistributions must retain the copyright and permission notice; third-party components remain under their own licenses.
 
 ## Author & Contact
 
