@@ -316,10 +316,6 @@ This system is a strong fit for:
 
 If your use case is just one room with occasional Mi Home checks, this system is probably heavier than necessary. It is intended for multi-room, multi-device, long-running management scenarios.
 
-## Screenshot
-
-![ZHIRAI dashboard overview](./docs/images/zhirai-dashboard-overview.png)
-
 ## Tech Stack
 
 ### Frontend
