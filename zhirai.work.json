@@ -1,0 +1,190 @@
+{
+  "schema": "zhirai.work/1",
+  "slug": "apartment-energy-management-system",
+  "order": 8,
+  "name": {
+    "zh": "公寓能源管理系统",
+    "en": "Apartment Energy Management System"
+  },
+  "category": {
+    "zh": "系统",
+    "en": "System"
+  },
+  "version": "1.1.0",
+  "status": "maintained",
+  "license": "MIT",
+  "tagline": {
+    "zh": "公寓和宿舍的用电管理：按房间看功率、限额、自动断电和次日恢复。",
+    "en": "Power management for apartments and dorms: per-room live power, limits, auto cut-off and next-day restore."
+  },
+  "intro": {
+    "zh": [
+      "接小米 / 米家插座，把每个房间的实时功率、每日用电量、限额集中到一块面板上。",
+      "超阈值会真的断电，不是只报警；第二天自动恢复供电。适合公寓、宿舍、出租屋这种按房间分摊电费的场景。"
+    ],
+    "en": [
+      "Connects Xiaomi / Mi Home plugs and puts per-room live power, daily usage and limits on one dashboard.",
+      "Crossing a threshold really cuts power, it is not just an alert, and supply is restored automatically the next day. Built for apartments, dorms and shared rentals that split the bill per room."
+    ]
+  },
+  "features": {
+    "zh": [
+      "米家设备接入与房间绑定",
+      "仪表盘总览与房间级控制",
+      "超限自动断电 + 次日自动恢复",
+      "告警中心与操作审计日志",
+      "独立趋势图表与房间详情页"
+    ],
+    "en": [
+      "Mi Home device onboarding and room binding",
+      "Dashboard overview with room-level control",
+      "Automatic cut-off on limit plus next-day restore",
+      "Alert centre and audit log",
+      "Dedicated trend charts and per-room detail pages"
+    ]
+  },
+  "requirements": {
+    "zh": [
+      [
+        "Node.js + npm",
+        "前后端在同一个仓库里"
+      ],
+      [
+        "PostgreSQL",
+        "DATABASE_URL"
+      ],
+      [
+        "Redis",
+        "REDIS_URL"
+      ],
+      [
+        "小米账号",
+        "XIAOMI_USERNAME / XIAOMI_PASSWORD"
+      ],
+      [
+        "部署",
+        "支持 Docker"
+      ]
+    ],
+    "en": [
+      [
+        "Node.js + npm",
+        "Frontend and backend in one repository"
+      ],
+      [
+        "PostgreSQL",
+        "DATABASE_URL"
+      ],
+      [
+        "Redis",
+        "REDIS_URL"
+      ],
+      [
+        "Xiaomi account",
+        "XIAOMI_USERNAME / XIAOMI_PASSWORD"
+      ],
+      [
+        "Deployment",
+        "Docker supported"
+      ]
+    ]
+  },
+  "install": {
+    "zh": [
+      {
+        "t": "装依赖",
+        "cmd": "npm install"
+      },
+      {
+        "t": "拷环境变量模板",
+        "cmd": "cp server/.env.example server/.env"
+      },
+      {
+        "t": "填 .env",
+        "d": "至少要配 DATABASE_URL、REDIS_URL、JWT_SECRET、PORT、CORS_ORIGIN、XIAOMI_USERNAME、XIAOMI_PASSWORD。真实凭据只放在本地 .env 或服务端环境变量里，别提交到仓库。"
+      },
+      {
+        "t": "启动开发环境",
+        "cmd": "npm run dev"
+      },
+      {
+        "t": "访问",
+        "d": "前端 http://localhost:3000，后端 http://localhost:3001。"
+      }
+    ],
+    "en": [
+      {
+        "t": "Install dependencies",
+        "cmd": "npm install"
+      },
+      {
+        "t": "Copy the env template",
+        "cmd": "cp server/.env.example server/.env"
+      },
+      {
+        "t": "Fill in .env",
+        "d": "At least DATABASE_URL, REDIS_URL, JWT_SECRET, PORT, CORS_ORIGIN, XIAOMI_USERNAME and XIAOMI_PASSWORD. Keep real credentials in the local .env or server environment, never in the repository."
+      },
+      {
+        "t": "Start development",
+        "cmd": "npm run dev"
+      },
+      {
+        "t": "Open",
+        "d": "Frontend http://localhost:3000, backend http://localhost:3001."
+      }
+    ]
+  },
+  "faq": {
+    "zh": [
+      {
+        "q": "断电后会不会一直断着？",
+        "a": "不会，系统第二天会自动恢复供电。"
+      },
+      {
+        "q": "能部署到服务器吗？",
+        "a": "能，README 里有 Docker 部署章节，PostgreSQL 和 Redis 是外部依赖。"
+      }
+    ],
+    "en": [
+      {
+        "q": "Does a cut-off stay off?",
+        "a": "No, power is restored automatically the next day."
+      },
+      {
+        "q": "Can it run on a server?",
+        "a": "Yes, the README has a Docker deployment section; PostgreSQL and Redis are external dependencies."
+      }
+    ]
+  },
+  "updates": [
+    {
+      "date": "2026-12-19",
+      "version": "v1.1.0",
+      "title": "超限断电后次日自动恢复",
+      "items": [
+        "断电不再需要手动合闸",
+        "告警中心加操作审计日志"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "version": "v1.0.4",
+      "title": "房间详情页加趋势图",
+      "items": [
+        "按小时看功率曲线",
+        "月用电量按房间对比"
+      ]
+    }
+  ],
+  "media": {
+    "cover": "docs/images/zhirai-dashboard-overview.png",
+    "screenshots": []
+  },
+  "links": {
+    "repo": "https://github.com/zhirai-tech/apartment-energy-management-system",
+    "site": "https://zhirai.cloud/#work/apartment-energy-management-system",
+    "releases": "https://github.com/zhirai-tech/apartment-energy-management-system/releases"
+  },
+  "updatedAt": "2026-12-19"
+}
