@@ -12,6 +12,7 @@
   },
   "version": "1.1.0",
   "status": "maintained",
+  "access": "free",
   "license": "MIT",
   "tagline": {
     "zh": "公寓和宿舍的用电管理：按房间看功率、限额、自动断电和次日恢复。",
@@ -157,6 +158,9 @@
       }
     ]
   },
+  "knownIssues": [
+    "PostgreSQL 与 Redis 是外部依赖，需要自己准备"
+  ],
   "updates": [
     {
       "date": "2026-12-19",
@@ -177,6 +181,16 @@
       ]
     }
   ],
+  "platforms": [
+    "Web",
+    "Docker"
+  ],
+  "stack": [
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "Redis"
+  ],
   "media": {
     "cover": "docs/images/zhirai-dashboard-overview.png",
     "screenshots": []
@@ -184,7 +198,8 @@
   "links": {
     "repo": "https://github.com/zhirai-tech/apartment-energy-management-system",
     "site": "https://zhirai.cloud/#work/apartment-energy-management-system",
-    "releases": "https://github.com/zhirai-tech/apartment-energy-management-system/releases"
+    "releases": "https://github.com/zhirai-tech/apartment-energy-management-system/releases",
+    "download": "https://github.com/zhirai-tech/apartment-energy-management-system/releases/download/v1.1.0/zaem-energy-manager-v1.1.0-client-dist.zip"
   },
   "updatedAt": "2026-12-19"
 }
