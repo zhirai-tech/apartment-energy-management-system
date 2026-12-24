@@ -193,7 +193,9 @@
   ],
   "media": {
     "cover": "docs/images/zhirai-dashboard-overview.png",
-    "screenshots": []
+    "screenshots": [
+      "docs/images/zhirai-dashboard-overview.png"
+    ]
   },
   "links": {
     "repo": "https://github.com/zhirai-tech/apartment-energy-management-system",
