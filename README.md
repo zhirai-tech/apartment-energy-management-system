@@ -1,476 +1,105 @@
 # Apartment Energy Management System
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+Power management for apartments and dorms: per-room live power, limits, auto cut-off and next-day restore.
 
-## Screenshot
+<p>
+  <a href="https://zhirai.cloud/#work/apartment-energy-management-system"><img src="https://img.shields.io/badge/project-zhirai.cloud-0b7285" alt="project"></a>
+  <a href="https://github.com/zhirai-tech/apartment-energy-management-system/releases"><img src="https://img.shields.io/badge/version-v1.1.0-2f9e44" alt="version"></a>
+  <img src="https://img.shields.io/badge/license-MIT-868e96" alt="license">
+  <img src="https://img.shields.io/badge/access-free-1971c2" alt="access">
+</p>
 
-![ZAEM dashboard](docs/images/zhirai-dashboard-overview.png)
+> Project page: https://zhirai.cloud/#work/apartment-energy-management-system · [Releases](https://github.com/zhirai-tech/apartment-energy-management-system/releases) · [中文文档](README.zh-CN.md)
 
-ZHIRAI Apartment Energy Manager is a centralized web platform for apartment, dormitory, rental, and multi-room electricity management. It connects Xiaomi / Mi Home power control devices and turns scattered device status, real-time power, daily consumption, historical energy, alerts, manual cut-off, and automatic restore flows into a single operational dashboard.
+Connects Xiaomi / Mi Home plugs and puts per-room live power, daily usage and limits on one dashboard.
 
-**Latest release:** [v1.1.0](https://github.com/zhirai-tech/apartment-energy-management-system/releases/tag/v1.1.0) · **License:** MIT
+Crossing a threshold really cuts power, it is not just an alert, and supply is restored automatically the next day. Built for apartments, dorms and shared rentals that split the bill per room.
 
-In practical terms, the project is built to solve these problems:
+![Apartment Energy Management System](docs/images/zhirai-dashboard-overview.png)
 
-- Too many rooms and devices to manage from separate apps
-- The need to track real daily energy usage instead of only instantaneous power
-- Room-level daily energy limits with automatic power cut-off
-- Automatic next-day power recovery without manual intervention
-- Alerting, historical trends, and audit logs in one place
-- Direct mobile browser access without maintaining a separate native app
+## Features
 
-Keywords: `Xiaomi`, `Mi Home`, `Apartment Energy Manager`, `Smart Power Control`, `Room Electricity Dashboard`, `Energy Control Platform`
+- Mi Home device onboarding and room binding
+- Dashboard overview with room-level control
+- Automatic cut-off on limit plus next-day restore
+- Alert centre and audit log
+- Dedicated trend charts and per-room detail pages
 
-## Latest Updates
+## Requirements
 
-The latest update notes are maintained in [`CHANGELOG.md`](./CHANGELOG.md).
+| Item | Requirement |
+| --- | --- |
+| Platforms | Web / Docker |
+| Stack | React / Node.js / PostgreSQL / Redis |
+| Node.js + npm | Frontend and backend in one repository |
+| PostgreSQL | DATABASE_URL |
+| Redis | REDIS_URL |
+| Xiaomi account | XIAOMI_USERNAME / XIAOMI_PASSWORD |
+| Deployment | Docker supported |
 
-Recent highlights include:
+## Install
 
-- Refined Xiaomi account sync and multi-region login handling
-- Improved cumulative energy parsing and database write guards for smart breakers
-- Added stronger offline detection for missing Xiaomi devices
-- Reworked dashboard alert summaries and alarm-center behavior
-- Improved audit logs and operation-source labeling
-- Continued cleanup of duplicated logic across client and server modules
+1. **Install dependencies**
 
-## What This System Does
+   ```bash
+   npm install
+   ```
 
-If you are seeing this repository for the first time, the simplest way to understand it is to look at what you can actually do with it.
+2. **Copy the env template**
 
-### 1. Connect Xiaomi / Mi Home Devices
+   ```bash
+   cp server/.env.example server/.env
+   ```
 
-The system can sign in to Xiaomi / Mi Home, discover supported devices, and sync them into this platform.
+3. **Fill in .env** — At least DATABASE_URL, REDIS_URL, JWT_SECRET, PORT, CORS_ORIGIN, XIAOMI_USERNAME and XIAOMI_PASSWORD. Keep real credentials in the local .env or server environment, never in the repository.
 
-After connection, you can:
+4. **Start development**
 
-- Check whether each device is online
-- Map devices to rooms or spaces
-- Refresh synced device status from the management system
-- Avoid switching back and forth between Mi Home and the admin dashboard
+   ```bash
+   npm run dev
+   ```
 
-Supported login flows currently include:
+5. **Open** — Frontend http://localhost:3000, backend http://localhost:3001.
 
-- Username and password login
-- Session-based login
-- Email verification code flow
-- Browser-based security verification flow
+## Usage
 
-This means the project is not just a static dashboard. It includes a real device-ingestion pipeline.
+- Skip the build: grab the [release package](https://github.com/zhirai-tech/apartment-energy-management-system/releases/download/v1.1.0/zaem-energy-manager-v1.1.0-client-dist.zip)
+- Runs on: Web / Docker
+- Frontend http://localhost:3000, backend http://localhost:3001.
 
-### 2. Dashboard-First Global View
+## FAQ
 
-The dashboard is designed to expose the full operational picture immediately.
+**Q: Does a cut-off stay off?**
 
-It shows:
+No, power is restored automatically the next day.
 
-- Total energy used today
-- Total cost today
-- Online and offline device counts
-- Unresolved alert counts
-- The latest alert
-- Real-time room power
-- Per-room daily energy usage
-- Per-room daily limit
-- Per-room cut-off state
-- Per-room limit enforcement toggle
+**Q: Can it run on a server?**
 
-The goal is to let an operator instantly see which rooms are actively consuming power, which ones are close to limit, which ones have already been cut off, and whether action is needed.
+Yes, the README has a Docker deployment section; PostgreSQL and Redis are external dependencies.
 
-### 3. Room-Level Control
+## Changelog
 
-The system is organized by room or space instead of a single coarse total meter view.
+| Version | Date |
+| --- | --- |
+| `v1.1.0` | 2026-12-19 |
+| `v1.0.4` | 2026-12-01 |
 
-Each room card can directly support:
+Full history and assets: [Releases](https://github.com/zhirai-tech/apartment-energy-management-system/releases).
 
-- Renaming the room or space
-- Viewing real-time power
-- Viewing cumulative energy
-- Viewing today’s usage versus the daily limit
-- Editing the daily limit
-- Enabling or disabling automatic cut-off
-- Manually cutting power immediately
-- Opening the detail page for historical data
+## Known issues
 
-This matters in real deployments because different rooms usually need different limits, policies, and interventions.
-
-### 4. Automatic Cut-Off, Not Just Monitoring
-
-This is not only a monitoring tool. It is also an execution system.
-
-Each room can be assigned its own daily limit, for example:
-
-- Room A: `10 kWh / day`
-- Room B: `8 kWh / day`
-- Room C: `15 kWh / day`
-
-Once limit enforcement is enabled, the platform will:
-
-- Continuously track the room’s daily usage
-- Trigger warnings at configured thresholds
-- Cut power automatically once the limit is fully reached
-- Write both an alert record and an operation log
-
-### 5. Automatic Next-Day Recovery
-
-Automatic cut-off is incomplete without a recovery flow.
-
-The project includes a full business-day reset pipeline:
-
-- The daily reset time is configurable in system settings
-- A new business day triggers reset logic
-- Rooms that were cut off because of limit enforcement can be restored automatically
-
-### 6. Energy Statistics Prefer Real Cumulative Values
-
-One of the most important design choices in this project is that energy statistics should not rely on naive power-times-time estimates.
-
-The system prefers real cumulative device readings whenever possible, in order to reduce:
-
-- Drift caused by power fluctuations
-- Missing data when the page is not open
-- Artificial jumps caused by refresh timing
-- Mismatch between daily totals and the device’s actual meter data
-
-Current statistics include:
-
-- Today
-- Yesterday comparison
-- Month-to-date
-- Year-to-date
-- 24-hour trend
-- 7-day trend
-- 30-day trend
-- 12-month trend
-- Room ranking
-- Cost trend
-
-### 7. Dedicated Trend Charts
-
-The chart page is intended for long-term analysis, not just decoration.
-
-It is used to:
-
-- Observe day, week, month, and year trends
-- Compare room rankings
-- Analyze energy and cost changes
-- Spot rooms with abnormal increases
-
-This is especially useful for operators who need to manage ongoing electricity behavior across multiple rooms.
-
-### 8. Per-Room Detail Pages
-
-Dashboard cards are for fast actions. Room detail pages are for full-room context.
-
-A room detail page can show:
-
-- Current real-time power
-- Voltage and current readings
-- Today’s usage
-- Yesterday / month / year comparisons
-- 24-hour, 7-day, 30-day, and 12-month trends
-- Device status
-- Current power supply state
-
-It also supports direct actions such as:
-
-- Manual cut-off
-- Restore power
-- Rename room or space
-
-### 9. Centralized Alert Center
-
-The system supports automatic alerts based on energy usage ratio thresholds.
-
-Current built-in thresholds include:
-
-- `80%`
-- `90%`
-- `95%`
-
-Once triggered, alerts are surfaced in:
-
-- The dashboard
-- The sidebar summary
-- The alert center
-
-This allows the operator to react to issues without constantly watching card colors or raw power values.
-
-### 10. Audit Logs
-
-The platform records operational events so investigations do not rely on guesswork.
-
-Logged actions include:
-
-- Login
-- Device sync
-- Limit changes
-- Alert changes
-- Manual power cut-off
-- Automatic power cut-off
-- Power recovery
-- System setting updates
-
-The log page supports filtering for common audit questions such as:
-
-- Who changed a room limit
-- Whether a cut-off was manual or automatic
-- Whether power was actually restored on a given day
-
-### 11. Business Time Zone Handling
-
-Cloud-side Xiaomi data does not always align with the local business calendar, especially in overseas deployments.
-
-The system therefore supports business time zone logic for:
-
-- Today’s totals
-- 24-hour trends
-- Day boundaries
-- Month boundaries
-- Daily reset timing
-- Automatic restore timing
-
-This is especially important for European deployments where a China-default time model would be incorrect.
-
-### 12. Mobile Browser Usability
-
-The system is responsive and can be used directly from a mobile browser.
-
-Mobile-usable capabilities include:
-
-- Dashboard browsing
-- Room-card viewing
-- Limit editing
-- Limit toggle switching
-- Chart browsing
-- Room detail access
-- Manual cut-off and restore
-
-## Main Pages
-
-### Dashboard
-
-Used for:
-
-- Overall daily power and cost monitoring
-- Online/offline visibility
-- Latest alert visibility
-- Global quick actions
-- Per-room direct actions
-
-### Charts
-
-Used for:
-
-- Trend analysis
-- Time-range comparisons
-- Room ranking
-- Cost movement analysis
-
-### Room Detail
-
-Used for:
-
-- Single-room real-time monitoring
-- Historical trend analysis
-- Manual cut-off / restore
-- Daily, monthly, and yearly comparisons
-
-### System Settings
-
-Used for:
-
-- Electricity pricing
-- Alert thresholds
-- Business time zone settings
-- Daily reset time
-- Xiaomi account login
-- Device synchronization
-
-### Alert Center
-
-Used for:
-
-- Reviewing unresolved alerts
-- Filtering by room
-- Filtering by time
-- Marking alerts as handled
-
-### Operation Logs
-
-Used for:
-
-- Reviewing important actions
-- Tracing cut-off and restore events
-- Confirming configuration changes
-
-## Best-Fit Use Cases
-
-This system is a strong fit for:
-
-- Apartment electricity management
-- Shared-rental room-level limit enforcement
-- Dormitory power cut-off and restore workflows
-- Overseas deployments that still rely on Xiaomi / Mi Home devices
-- Teams that want monitoring and power control in the same backend
-
-If your use case is just one room with occasional Mi Home checks, this system is probably heavier than necessary. It is intended for multi-room, multi-device, long-running management scenarios.
-
-## Tech Stack
-
-### Frontend
-
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- TanStack Query
-- Zustand
-- ECharts
-
-### Backend
-
-- Node.js
-- Express
-- Prisma
-- PostgreSQL
-- Redis
-- Socket.IO
-- node-cron
-
-### Deployment
-
-- Docker
-- Docker Compose
-
-## Project Structure
-
-```text
-client/          Web frontend
-server/          API, Xiaomi integration, real-time calculations, scheduled jobs, business logic
-shared/          Shared frontend/backend types
-deploy/remote/   Remote deployment configuration
-docs/images/     Images used in the README
-```
-
-## Quick Start
-
-### 1. Install Dependencies
-
-```bash
-npm install
-```
-
-### 2. Configure Environment Variables
-
-The backend environment template is located at:
-
-- `server/.env.example`
-
-Create your local configuration from it:
-
-```bash
-cp server/.env.example server/.env
-```
-
-At minimum, configure:
-
-- `DATABASE_URL`
-- `REDIS_URL`
-- `JWT_SECRET`
-- `PORT`
-- `CORS_ORIGIN`
-- `XIAOMI_USERNAME`
-- `XIAOMI_PASSWORD`
-
-Notes:
-
-- Keep real credentials only in your local `.env` file or in server-side environment variables
-- Never commit real credentials to the repository
-
-### 3. Start Local Development
-
-```bash
-npm run dev
-```
-
-Default ports:
-
-- Frontend: `http://localhost:3000`
-- Backend: `http://localhost:3001`
-
-## Docker Deployment
-
-To run the full stack with containers:
-
-```bash
-docker compose up -d
-```
-
-Recommended production deployment model:
-
-- PostgreSQL for persistent storage
-- Redis for cache and runtime state
-- Backend in containers
-- Frontend served as static assets or through a web server
-
-## Business Logic Notes
-
-### Automatic Cut-Off
-
-- Each room can have its own daily limit
-- Each room can independently enable or disable limit-based cut-off
-- Once enabled, reaching `100%` of the limit triggers automatic power cut-off
-
-### Alerts
-
-- Alerts escalate at `80%`, `90%`, and `95%`
-- They are displayed in the dashboard, sidebar, and alert center
-
-### Automatic Restore
-
-- The system switches to a new business day based on the configured reset time
-- Rooms that were automatically cut off can be restored on the next day
-
-### Real-Time Refresh
-
-- The dashboard continuously refreshes critical state
-- Room detail pages also stay updated
-- Alerts and operation results are propagated back to the frontend quickly
-
-## Contact
-
-### Technical Support
-
-- [xtang3125@gmail.com](mailto:xtang3125@gmail.com)
-
-### Business Contact
-
-- [txq@zhinian-ai.com](mailto:txq@zhinian-ai.com)
-
-### Discord
-
-- `https://discord.gg/uQRzb53R`
-
-### QQ Group
-
-- `147594586`
-
-### QQ Group Link
-
-- `https://qm.qq.com/q/jGGRuz368w`
+- PostgreSQL and Redis are external dependencies you have to provide yourself.
 
 ## License
 
-This project is licensed under the **MIT License**. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE). Redistributions must retain the copyright and permission notice; third-party components remain under their own licenses.
+MIT — see [LICENSE](LICENSE).
 
 ## Author & Contact
 
-**ZHIRAI · 智睿科技 · 独立开发者**
+ZHIRAI Studio · <https://zhirai.cloud> · [All works](https://zhirai.cloud/#works)
 
-- Personal website: [zhirai.cloud](https://zhirai.cloud)
-- GitHub: [github.com/zhirai-tech](https://github.com/zhirai-tech)
-- Technical support: [xtang3125@gmail.com](mailto:xtang3125@gmail.com)
-- Business / cooperation: [zhirai@zhirai.cloud](mailto:zhirai@zhirai.cloud)
-- Slogan: *Build Ideas Into Reality / 把想法变成现实*
-- Copyright: © 2026 ZHIRAI. All Rights Reserved.
+## More documentation
+
+- [docs/DEPLOY-2026-10-19.md](docs/DEPLOY-2026-10-19.md)
+- [docs/AUDIT-2026-10-18.zh-CN.md](docs/AUDIT-2026-10-18.zh-CN.md)
+- [docs/UPGRADE-PLAN-2026-10-18.zh-CN.md](docs/UPGRADE-PLAN-2026-10-18.zh-CN.md)
