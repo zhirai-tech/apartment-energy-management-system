@@ -15,7 +15,7 @@ Connects Xiaomi / Mi Home plugs and puts per-room live power, daily usage and li
 
 Crossing a threshold really cuts power, it is not just an alert, and supply is restored automatically the next day. Built for apartments, dorms and shared rentals that split the bill per room.
 
-![Apartment Energy Management System](docs/images/zhirai-dashboard-overview.png)
+![Apartment Energy Management System](docs/images/zhirai-dashboard-rooms.png)
 
 ## Features
 
@@ -100,6 +100,7 @@ ZHIRAI Studio · <https://zhirai.cloud> · [All works](https://zhirai.cloud/#wor
 
 ## More documentation
 
+- [STANDARD.md](STANDARD.md)
 - [docs/DEPLOY-2026-10-19.md](docs/DEPLOY-2026-10-19.md)
 - [docs/AUDIT-2026-10-18.zh-CN.md](docs/AUDIT-2026-10-18.zh-CN.md)
 - [docs/UPGRADE-PLAN-2026-10-18.zh-CN.md](docs/UPGRADE-PLAN-2026-10-18.zh-CN.md)
