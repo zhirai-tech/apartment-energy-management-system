@@ -192,9 +192,9 @@
     "Redis"
   ],
   "media": {
-    "cover": "docs/images/zhirai-dashboard-overview.png",
+    "cover": "docs/images/zhirai-dashboard-rooms.png",
     "screenshots": [
-      "docs/images/zhirai-dashboard-overview.png"
+      "docs/images/zhirai-dashboard-rooms.png"
     ]
   },
   "links": {
