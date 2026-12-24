@@ -15,7 +15,7 @@
 
 超阈值会真的断电，不是只报警；第二天自动恢复供电。适合公寓、宿舍、出租屋这种按房间分摊电费的场景。
 
-![公寓能源管理系统](docs/images/zhirai-dashboard-overview.png)
+![公寓能源管理系统](docs/images/zhirai-dashboard-rooms.png)
 
 ## 功能特性
 
@@ -100,6 +100,7 @@ MIT — see [LICENSE](LICENSE).
 
 ## 更多文档
 
+- [STANDARD.md](STANDARD.md)
 - [docs/DEPLOY-2026-10-19.md](docs/DEPLOY-2026-10-19.md)
 - [docs/AUDIT-2026-10-18.zh-CN.md](docs/AUDIT-2026-10-18.zh-CN.md)
 - [docs/UPGRADE-PLAN-2026-10-18.zh-CN.md](docs/UPGRADE-PLAN-2026-10-18.zh-CN.md)
